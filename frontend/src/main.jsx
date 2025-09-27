@@ -28,7 +28,7 @@ createRoot(document.getElementById('root')).render(
         />
         <Route 
           path="/admin" 
-          element={<CheckAuth protected={false}><Admin /></CheckAuth>} 
+          element={<CheckAuth protected={true}><Admin /></CheckAuth>} 
         />
       </Routes>
     </BrowserRouter>
