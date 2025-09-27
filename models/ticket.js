@@ -13,4 +13,4 @@ const ticketSchema = new mongoose.Schema({
     createdAt: { type: Date, default: Date.now },
 });
 
-export const Ticket = mongoose.model('Ticket', ticketSchema);
+export default mongoose.model('Ticket', ticketSchema);

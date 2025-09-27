@@ -1,12 +1,15 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
-import {serve} from '@inngest/express';
+import {serve} from 'inngest/express';
 import userRoutes from './routes/user.js'
 import ticketRoutes from './routes/ticket.js'
-import { inngest } from './inngest/client.js';
+import inngest from './inngest/client.js';
 import { onUserSignup } from "./inngest/functions/on-signup.js"
 import { onTicketCreated } from "./inngest/functions/on-ticket-create.js"
+
+import dotenv from 'dotenv';
+dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;

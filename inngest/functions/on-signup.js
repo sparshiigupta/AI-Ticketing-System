@@ -1,4 +1,4 @@
-import { inngest } from "../client.js";
+import inngest from "../client.js";
 import User from "../../models/user.js";
 import { NonRetriableError } from "inngest";
 import { sendEmail } from "../../utils/mailer.js";

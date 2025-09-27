@@ -1,5 +1,5 @@
 import { Inngest } from "inngest";
 
-export const inngest = new Inngest({
+export default new Inngest({
     id: "ticketing-system"
 })

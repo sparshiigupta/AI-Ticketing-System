@@ -1,5 +1,5 @@
-import { inngest } from "../client.js";
-import Ticket from "../../models/ticekt.js";
+import inngest from "../client.js";
+import Ticket from "../../models/ticket.js";
 import User from "../../models/user.js";
 import { NonRetriableError } from "inngest";
 import { sendEmail } from "../../utils/mailer.js";
