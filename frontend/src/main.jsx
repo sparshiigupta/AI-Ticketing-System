@@ -5,6 +5,9 @@ import { BrowserRouter } from 'react-router-dom'
 import CheckAuth from './components/check-auth.jsx'
 import Tickets from '../../backend/models/tickets.js'
 import TicketDetails from '../../backend/models/tickets.js'
+import AdminPanel from './pages/admin.jsx'
+import SignUp from './pages/signup.jsx'
+import Login from './pages/login.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -28,7 +31,7 @@ createRoot(document.getElementById('root')).render(
         />
         <Route 
           path="/admin" 
-          element={<CheckAuth protected={true}><Admin /></CheckAuth>} 
+          element={<CheckAuth protected={true}><AdminPanel /></CheckAuth>} 
         />
       </Routes>
     </BrowserRouter>
