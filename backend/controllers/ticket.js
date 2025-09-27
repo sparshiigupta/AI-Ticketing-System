@@ -14,7 +14,7 @@ export const createTicket = async (req, res) => {
         })
 
         await inngest.send({
-            name: "ticket/created",
+            name: "ticket/create",
             data: {
                 ticketId: (await newTicket)._id.toString(),
                 title,

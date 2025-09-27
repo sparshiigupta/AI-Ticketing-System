@@ -9,6 +9,7 @@ import { onUserSignup } from "./inngest/functions/on-signup.js"
 import { onTicketCreated } from "./inngest/functions/on-ticket-create.js"
 
 import dotenv from 'dotenv';
+import { analyseTicket } from './utils/ai.js';
 dotenv.config();
 
 const app = express();

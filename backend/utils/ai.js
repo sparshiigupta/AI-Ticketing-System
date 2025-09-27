@@ -1,13 +1,14 @@
-import {createAgent, gemini} from "@inngest/agent-kit";
+import { createAgent, gemini } from "@inngest/agent-kit";
 
-const analyzeTicket = async (ticket) => {
-    const supportAgent = createAgent({
-        model: gemini({
-            model: "gemini-1.5-flask-8b",
-            apiKey: process.env.GEMINI_API_KEY
-        }),
-        name: "Support Ticket Triage Assistant",
-        system: `You are an expert AI assistant that processes technical support tickets. 
+export const analyseTicket = async (ticket) => {
+    console.log("Analyzing ticket...");
+  const supportAgent = createAgent({
+    model: gemini({
+      model: "gemini-2.0-flash-lite-001",
+      apiKey: process.env.GEMINI_API_KEY,
+    }),
+    name: "AI Ticket Triage Assistant",
+    system: `You are an expert AI assistant that processes technical support tickets. 
 
 Your job is to:
 1. Summarize the issue.
@@ -20,10 +21,11 @@ IMPORTANT:
 - Do NOT include markdown, code fences, comments, or any extra formatting.
 - The format must be a raw JSON object.
 
-Repeat: Do not wrap your output in markdown or code fences.`
-    })
-
-    const response = await supportAgent.run(`You are a ticket triage agent. Only return a strict JSON object with no extra text, headers, or markdown.
+Repeat: Do not wrap your output in markdown or code fences.`,
+  });
+  console.log("Calling AI...");
+  const response =
+    await supportAgent.run(`You are a ticket triage agent. Only return a strict JSON object with no extra text, headers, or markdown.
         
 Analyze the following support ticket and provide a JSON object with:
 
@@ -46,19 +48,17 @@ Respond ONLY in this JSON format and do not include any other text or markdown i
 Ticket information:
 
 - Title: ${ticket.title}
-- Description: ${ticket.description}`)
+- Description: ${ticket.description}`);
+    
+  console.log("AI response:", response.output);
+  const raw = response.output[0].content;
 
-        const raw = response.output[0].context;
-        try{
-            const match = raw.match(/```json\s([\s\S]*?)\s*```/i)
-            const jsonString = match ? match[1] : raw.trim();
-            return JSON.parse(jsonString);
-        }
-        catch(e){
-            console.error("Failed to parse JSON from AI response:", e.message);
-            console.error("Raw AI response:", raw);
-            return null; // ☠️
-        }
-}
-
-export default analyzeTicket;
+  try {
+    const match = raw.match(/```json\s*([\s\S]*?)\s*```/i);
+    const jsonString = match ? match[1] : raw.trim();
+    return JSON.parse(jsonString);
+  } catch (e) {
+    console.log("Failed to parse JSON from AI response" + e.message);
+    return null; // watch out for this
+  }
+};

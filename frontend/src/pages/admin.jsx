@@ -14,6 +14,7 @@ export default function AdminPanel() {
   }, []);
 
   const fetchUsers = async () => {
+    console.log("fetching users");
     try {
       const res = await fetch(`${import.meta.env.VITE_SERVER_URL}/auth/users`, {
         headers: {
@@ -21,6 +22,7 @@ export default function AdminPanel() {
         },
       });
       const data = await res.json();
+      console.log(data)
       if (res.ok) {
         setUsers(data);
         setFilteredUsers(data);

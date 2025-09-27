@@ -3,6 +3,7 @@ import Ticket from "../../models/ticket.js";
 import User from "../../models/user.js";
 import { NonRetriableError } from "inngest";
 import { sendEmail } from "../../utils/mailer.js";
+import { analyseTicket } from "../../utils/ai.js";
 
 export const onTicketCreated = inngest.createFunction(
     {id: "on/ticket/create", retries: 2},
@@ -24,7 +25,10 @@ export const onTicketCreated = inngest.createFunction(
                 });
             })
 
+            console.log("Sending data to AI")
             const aiResponse = await analyseTicket(ticket)
+
+            console.log("AI Response:", aiResponse)
 
             const relatedskills = await step.run("ai-processing", async() => {
                 let skills = []
@@ -33,6 +37,7 @@ export const onTicketCreated = inngest.createFunction(
                         prioity: !["low", "medium", "high"]
                         .includes(aiResponse.prioity) ? "medium"
                         : aiResponse.prioity,
+                        helpfulNotes: aiResponse.helpfulNotes,
                         status: "IN_PROGRESS",
                         relatedSkills: aiResponse.relatedSkills
                     })
