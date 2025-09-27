@@ -8,7 +8,7 @@ export const onUserSignup = inngest.createFunction(
     { event: "user/signup" },
     async ({ event, step }) => {
         try{
-            const {email} = event.data;
+            const {name, email} = event.data;
             const user = await step.run("get-user-details", async () => {
                 const userObject = await User.findOne({email})
                 if(!userObject){
@@ -20,7 +20,7 @@ export const onUserSignup = inngest.createFunction(
             await step.run("send-welcome-email", async () => {
                 const subject = "Welcome to the Ticketing System!";
                 const text = `
-                Hello ${user.name},
+                Hello ${name},
                 \n\nThank you for signing up for our Ticketing System. We're excited to have you on board!
                 \n\nBest regards,
                 \nThe Ticketing System Team
