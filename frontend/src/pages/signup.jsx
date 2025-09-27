@@ -18,8 +18,9 @@ function SignUp() {
         });
     }
 
-    const handleSignUp = async (e) => {
+    const handleSignup = async (e) => {
         e.preventDefault();
+        console.log(form);
         setLoading(true);
         try{
             const response = await fetch(`${import.meta.env.VITE_SERVER_URL}/auth/signup`,
@@ -55,6 +56,16 @@ function SignUp() {
           <h2 className="card-title justify-center">Sign Up</h2>
 
           <input
+            type="text"
+            name="name"
+            placeholder="Name"
+            className="input input-bordered"
+            value={form.name}
+            onChange={handleChange}
+            required
+          />
+
+          <input
             type="email"
             name="email"
             placeholder="Email"
@@ -83,6 +94,12 @@ function SignUp() {
               {loading ? "Signing up..." : "Sign Up"}
             </button>
           </div>
+          <p className="text-sm text-center">
+            Already have an account?{" "}
+            <a href="/login" className="text-primary font-semibold">
+              Login
+            </a>
+          </p>
         </form>
       </div>
     </div>

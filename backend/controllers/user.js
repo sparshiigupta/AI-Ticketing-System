@@ -7,7 +7,7 @@ export const signup = async (req, res) => {
     const {name, email, password, skills = []} = req.body
     try{
         const hashed = await brcypt.hash(password, 2)
-        const user = User.create({email, password: hashed, skills, name})
+        const user = await User.create({email, password: hashed, skills, name})
 
         await inngest.send({
             name: "user/signup",

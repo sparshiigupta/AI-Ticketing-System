@@ -21,6 +21,7 @@ export default function TicketDetails() {
           }
         );
         const data = await res.json();
+        console.log(data);
         if (res.ok) {
           setTicket(data.ticket);
         } else {
@@ -36,7 +37,7 @@ export default function TicketDetails() {
 
     fetchTicket();
   }, [id]);
-
+  console.log(ticket);
   if (loading)
     return <div className="text-center mt-10">Loading ticket details...</div>;
   if (!ticket) return <div className="text-center mt-10">Ticket not found</div>;

@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 
 function Login() {
     const [form, setForm] = useState({
-        name: "",
         email: "",
         password: ""
     });
@@ -22,6 +21,7 @@ function Login() {
         e.preventDefault();
         setLoading(true);
         try{
+          console.log("Logging in with", form);
             const response = await fetch(`${import.meta.env.VITE_SERVER_URL}/auth/login`,
                 {
                     method: "POST",
@@ -32,6 +32,7 @@ function Login() {
                 });
             
             const data = await response.json();
+            console.log("Login response:", data);
             if(response.ok){
                 localStorage.setItem("token", data.token);
                 localStorage.setItem("user", JSON.stringify(data.user));
@@ -83,6 +84,12 @@ function Login() {
               {loading ? "Logging in..." : "Login"}
             </button>
           </div>
+          <p className="text-sm text-center">
+            Don't have an account?{" "}
+            <a href="/signup" className="text-primary font-semibold">
+              Sign Up
+            </a>
+          </p>
         </form>
       </div>
     </div>
