@@ -6,7 +6,7 @@ import { sendEmail } from "../../utils/mailer.js";
 import { analyseTicket } from "../../utils/ai.js";
 
 export const onTicketCreated = inngest.createFunction(
-    {id: "on/ticket/create", retries: 2},
+    {id: "on/ticket/create", retries: 0,concurrency: { limit: 1 }},
     {event: "ticket/create"},
     async ({event, step}) => {
         try{
@@ -25,7 +25,7 @@ export const onTicketCreated = inngest.createFunction(
                 });
             })
 
-            console.log("Sending data to AI")
+            console.log("Sending data to AI", ticket)
             const aiResponse = await analyseTicket(ticket)
 
             console.log("AI Response:", aiResponse)
@@ -34,15 +34,15 @@ export const onTicketCreated = inngest.createFunction(
                 let skills = []
                 if(aiResponse){
                     await Ticket.findByIdAndUpdate(ticket._id, {
-                        prioity: !["low", "medium", "high"]
-                        .includes(aiResponse.prioity) ? "medium"
-                        : aiResponse.prioity,
-                        helpfulNotes: aiResponse.helpfulNotes,
+                        priority: !["low", "medium", "high"]
+                        .includes(aiResponse.priority) ? "medium"
+                        : aiResponse.priority,
+                        helpfulNotes: aiResponse.notes,
                         status: "IN_PROGRESS",
-                        relatedSkills: aiResponse.relatedSkills
+                        relatedSkills: aiResponse.required_skills
                     })
 
-                    skills = aiResponse.relatedSkills || []
+                    skills = aiResponse.required_skills || []
                 }
                 return skills;
             })

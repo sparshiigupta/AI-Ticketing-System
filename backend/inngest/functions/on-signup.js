@@ -4,7 +4,7 @@ import { NonRetriableError } from "inngest";
 import { sendEmail } from "../../utils/mailer.js";
 
 export const onUserSignup = inngest.createFunction(
-    { id: "on/user/signup", retries: 2 },
+    { id: "on/user/signup", retries: 0 },
     { event: "user/signup" },
     async ({ event, step }) => {
         try{
